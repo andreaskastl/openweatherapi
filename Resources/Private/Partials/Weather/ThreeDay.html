@@ -1,0 +1,27 @@
+<div class="row row-cols-1 row-cols-md-3 g-3">
+  <f:for each="{forecast}" as="date" iteration="iterator">
+    <div class="col">
+      <article class="card h-100">
+        <div class="card-body">
+          <h2 class="card-title text-body-secondary">
+            <f:format.date format="{settings.strftime}">{date.d}</f:format.date>
+          </h2>
+          <f:if condition="{settings.showWeather}">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <f:image src="EXT:openweatherapi/Resources/Public/Icons/meteocons/{settings.iconStyle}/{date.w}.svg" alt="{date.w_txt}" width="64" height="64" />
+              <span class="fw-semibold"><f:format.htmlspecialchars>{date.w_txt}</f:format.htmlspecialchars></span>
+            </div>
+          </f:if>
+          <f:if condition="{settings.hasVisibleAttributes}">
+            <f:then>
+              <f:render partial="Weather/Attributes" arguments="{date: date, settings: settings}" />
+            </f:then>
+            <f:else>
+              <p class="text-body-secondary"><f:translate key="label.noAttributesSelected" /></p>
+            </f:else>
+          </f:if>
+        </div>
+      </article>
+    </div>
+  </f:for>
+</div>

@@ -3,74 +3,150 @@
 	<file source-language="en" target-language="de" datatype="plaintext" original="EXT:openweatherapi/Resources/Private/Language/locallang.xlf" date="2025-04-21T11:00:00Z" product-name="openweatherapi">
 		<header/>
 		<body>
-			<trans-unit id="extension.name">
-				<source>Weather Forecast</source>
-				<target>Wettervorhersage</target>
-			</trans-unit>
-			<trans-unit id="extension.description">
-				<source>Displays weather forecast for a selected location based on wetter.com openweather API.</source>
-				<target>Anzeige der Wettervorhersage für einen ausgewählten Ort basierend auf der wetter.com openweather API.</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.title">
-				<source>Properties (based on wetter.com subscription)</source>
-				<target>Einstellungen (basierend auf der Registrierung bei wetter.com)</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.projectName">
-				<source>Project Name (required)</source>
-				<target>Projektname (erforderlich)</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.apiKey">
-				<source>API Key (required)</source>
-				<target>API Key (erforderlich)</target>
-			</trans-unit>
-			<trans-unit id="flexform.settings.cityCode">
-				<source>City Code (required)</source>
-				<target>City Code (erforderlich)</target>
-			</trans-unit>
-			<trans-unit id="error.xmlNotFetched">
-				<source>Weather forecast is currently not available (data retrieval error).</source>
-				<target>Die Wettervorhersage steht derzeit nicht zur Verfügung (Datenfehler).</target>
-			</trans-unit>
-			<trans-unit id="error.xmlDataMissing">
-				<source>Weather forecast is currently not available (API error). Please check your plugin configuration.</source>
-				<target>Die Wettervorhersage steht derzeit nicht zur Verfügung (API Fehler). Bitte prüfen Sie die Plugin-Konfiguration.</target>
-			</trans-unit>
-			<trans-unit id="error.url">
-				<source>Weather forecast is currently not available (connection error). Please check your plugin configuration.</source>
-				<target>Die Wettervorhersage steht derzeit nicht zur Verfügung (Verbindungsfehler). Bitte prüfen Sie die Plugin-Konfiguration.</target>
-			</trans-unit>
-			<trans-unit id="error.templateNotFound">
-				<source>Custom HTML template not found or plugin's static TypoScript not included in site config.</source>
-				<target>Das benutzerdefinierte HTML-Template wurde nicht gefunden oder das statische TypoScript wurde der Konfiguration nicht zugeordnet.</target>
-			</trans-unit>
-			<trans-unit id="unit.temperature">
-				<source>°C</source>
-				<target>°C</target>
-			</trans-unit>
-			<trans-unit id="label.interval">
-				<source>to</source>
-				<target>bis</target>
-			</trans-unit>
-			<trans-unit id="unit.windspeed">
-				<source>km/h</source>
-				<target>km/h</target>
-			</trans-unit>
-			<trans-unit id="unit.precipitation">
-				<source>%</source>
-				<target>%</target>
-			</trans-unit>
-			<trans-unit id="label.wind">
-				<source>Wind</source>
-				<target>Wind</target>
-			</trans-unit>
-			<trans-unit id="label.winddirection">
-				<source>from</source>
-				<target>aus</target>
-			</trans-unit>
-			<trans-unit id="label.precipitation">
-				<source>Precipitation</source>
-				<target>Niederschlag</target>
-			</trans-unit>
+			<trans-unit id="extension.name"><source>Weather Forecast</source> <target>Wettervorhersage</target></trans-unit>
+			<trans-unit id="extension.description"><source>Displays today's weather and the following seven forecast days from the Open-Meteo API.</source> <target>Zeigt das Wetter für heute und die folgenden sieben Tage anhand der Open-Meteo-API an.</target></trans-unit>
+			<trans-unit id="flexform.settings.title"><source>Open-Meteo forecast settings</source> <target>Open-Meteo-Einstellungen</target></trans-unit>
+			<trans-unit id="flexform.settings.tab.general"><source>General</source> <target>Allgemein</target></trans-unit>
+			<trans-unit id="flexform.settings.tab.attributes"><source>Attributes to display</source> <target>Anzuzeigende Attribute</target></trans-unit>
+			<trans-unit id="flexform.settings.tab.additional"><source>Additional settings</source> <target>Weitere Einstellungen</target></trans-unit>
+			<trans-unit id="flexform.settings.apiMode"><source>API usage</source> <target>API-Nutzungsart</target></trans-unit>
+			<trans-unit id="flexform.settings.apiMode.free"><source>Free API (non-commercial use only)</source> <target>Kostenlose API (nur nichtkommerzielle Nutzung)</target></trans-unit>
+			<trans-unit id="flexform.settings.apiMode.commercial"><source>Commercial API (API key required)</source> <target>Kommerzielle API (API-Key erforderlich)</target></trans-unit>
+			<trans-unit id="flexform.settings.latitude"><source>Latitude (required; decimal degrees)</source> <target>Breitengrad (erforderlich; Dezimalgrad)</target></trans-unit>
+			<trans-unit id="flexform.settings.longitude"><source>Longitude (required; decimal degrees)</source> <target>Längengrad (erforderlich; Dezimalgrad)</target></trans-unit>
+			<trans-unit id="flexform.settings.template"><source>Forecast layout</source> <target>Darstellung der Vorhersage</target></trans-unit>
+			<trans-unit id="flexform.settings.template.threeDay"><source>2-day forecast (today + next 2 forecast days)</source> <target>2-Tage-Vorhersage (heute + 2 weitere Vorhersagetage)</target></trans-unit>
+			<trans-unit id="flexform.settings.template.eightDay"><source>8-day forecast (today + next 7 forecast days)</source> <target>8-Tage-Vorhersage (heute + 7 weitere Vorhersagetage)</target></trans-unit>
+			<trans-unit id="flexform.settings.iconStyle"><source>Weather icon style</source> <target>Wettericon-Stil</target></trans-unit>
+			<trans-unit id="flexform.settings.iconStyle.fill"><source>Fill (color)</source> <target>Füllung (farbig)</target></trans-unit>
+			<trans-unit id="flexform.settings.iconStyle.flat"><source>Flat (color)</source> <target>Flach (farbig)</target></trans-unit>
+			<trans-unit id="flexform.settings.iconStyle.line"><source>Line</source> <target>Linie</target></trans-unit>
+			<trans-unit id="flexform.settings.iconStyle.monochrome"><source>Monochrome</source> <target>Monochrom</target></trans-unit>
+			<trans-unit id="flexform.settings.temperatureUnit"><source>Temperature unit</source> <target>Temperatureinheit</target></trans-unit>
+			<trans-unit id="flexform.settings.temperatureUnit.celsius"><source>Celsius (°C)</source> <target>Celsius (°C)</target></trans-unit>
+			<trans-unit id="flexform.settings.temperatureUnit.fahrenheit"><source>Fahrenheit (°F)</source> <target>Fahrenheit (°F)</target></trans-unit>
+			<trans-unit id="flexform.settings.windSpeedUnit"><source>Wind speed unit</source> <target>Einheit der Windgeschwindigkeit</target></trans-unit>
+			<trans-unit id="flexform.settings.windSpeedUnit.kmh"><source>Kilometers per hour (km/h)</source> <target>Kilometer pro Stunde (km/h)</target></trans-unit>
+			<trans-unit id="flexform.settings.windSpeedUnit.ms"><source>Meters per second (m/s)</source> <target>Meter pro Sekunde (m/s)</target></trans-unit>
+			<trans-unit id="flexform.settings.windSpeedUnit.mph"><source>Miles per hour (mph)</source> <target>Meilen pro Stunde (mph)</target></trans-unit>
+			<trans-unit id="flexform.settings.windSpeedUnit.kn"><source>Knots (kn)</source> <target>Knoten (kn)</target></trans-unit>
+			<trans-unit id="flexform.settings.precipitationUnit"><source>Precipitation unit</source> <target>Niederschlagseinheit</target></trans-unit>
+			<trans-unit id="flexform.settings.precipitationUnit.mm"><source>Millimeters (mm)</source> <target>Millimeter (mm)</target></trans-unit>
+			<trans-unit id="flexform.settings.precipitationUnit.inch"><source>Inches (in)</source> <target>Zoll (in)</target></trans-unit>
+			<trans-unit id="flexform.settings.timezone"><source>Timezone</source> <target>Zeitzone</target></trans-unit>
+			<trans-unit id="flexform.settings.timezone.auto"><source>Automatic (location timezone)</source> <target>Automatisch (Zeitzone des Standorts)</target></trans-unit>
+			<trans-unit id="flexform.settings.showWeather"><source>Weather: condition and icon (default)</source> <target>Wetter: Wetterlage und Symbol (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showWeather.description"><source>Shows the daily condition text and icon in both layouts, plus hourly icons below the 8-day temperature chart when it is enabled.</source> <target>Zeigt die tägliche Wetterlage mit Text und Symbol in beiden Layouts sowie stündliche Symbole unter dem Temperaturdiagramm, wenn es in der 8-Tage-Ansicht aktiviert ist.</target></trans-unit>
+			<trans-unit id="flexform.settings.showWeatherCode"><source>Weather: WMO weather code</source> <target>Wetter: WMO-Wettercode</target></trans-unit>
+			<trans-unit id="flexform.settings.showTemperature"><source>Temperature: show temperature (default)</source> <target>Temperatur: Temperatur anzeigen (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showTemperature.description"><source>Controls temperature display in both layouts: minimum/maximum in 3-day; daily average, minimum/maximum, and hourly temperature chart in 8-day.</source> <target>Steuert die Temperaturanzeige in beiden Layouts: Minimum/Maximum in der 3-Tage-Ansicht; Tagesmittel, Minimum/Maximum und Stundenverlauf in der 8-Tage-Ansicht.</target></trans-unit>
+			<trans-unit id="flexform.settings.showApparentTemperature"><source>Temperature: apparent temperature</source> <target>Temperatur: gefühlte Temperatur</target></trans-unit>
+			<trans-unit id="flexform.settings.showHumidity"><source>Humidity: relative humidity, daily average (default)</source> <target>Luftfeuchte: relative Luftfeuchte, Tagesmittel (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showHumidity.description"><source>Shows the daily average relative humidity in both layouts.</source> <target>Zeigt das Tagesmittel der relativen Luftfeuchte in beiden Layouts.</target></trans-unit>
+			<trans-unit id="flexform.settings.showWindSpeed"><source>Wind: wind speed (default)</source> <target>Wind: Windgeschwindigkeit (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showWindSpeed.description"><source>Shows the daily maximum in both layouts; also enables the hourly wind-speed chart in 8-day.</source> <target>Zeigt das Tagesmaximum in beiden Layouts und aktiviert zusätzlich das Windgeschwindigkeitsdiagramm in der 8-Tage-Ansicht.</target></trans-unit>
+			<trans-unit id="flexform.settings.showWindDirection"><source>Wind: wind direction (default)</source> <target>Wind: Windrichtung (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showWindDirection.description"><source>Shows the daily dominant direction in both layouts; also enables hourly direction arrows in 8-day.</source> <target>Zeigt die vorherrschende Tagesrichtung in beiden Layouts und zusätzlich stündliche Richtungspfeile in der 8-Tage-Ansicht.</target></trans-unit>
+			<trans-unit id="flexform.settings.showWindGusts"><source>Wind: maximum gusts</source> <target>Wind: maximale Böen</target></trans-unit>
+			<trans-unit id="flexform.settings.showPrecipitationProbability"><source>Precipitation: probability (default)</source> <target>Niederschlag: Wahrscheinlichkeit (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showPrecipitationProbability.description"><source>Shows the daily maximum in both layouts and, when the chart is shown, hourly probabilities below it in 8-day.</source> <target>Zeigt das Tagesmaximum in beiden Layouts und bei eingeblendetem Diagramm zusätzlich stündliche Wahrscheinlichkeiten in der 8-Tage-Ansicht.</target></trans-unit>
+			<trans-unit id="flexform.settings.showPrecipitationAmount"><source>Precipitation: total amount (default)</source> <target>Niederschlag: Gesamtmenge (Standard)</target></trans-unit>
+			<trans-unit id="flexform.settings.showPrecipitationAmount.description"><source>Shows the daily total in both layouts; also enables the hourly precipitation chart in 8-day.</source> <target>Zeigt die Tagesgesamtmenge in beiden Layouts und aktiviert zusätzlich das Niederschlagsdiagramm in der 8-Tage-Ansicht.</target></trans-unit>
+			<trans-unit id="flexform.settings.showRainAmount"><source>Precipitation: rain amount</source> <target>Niederschlag: Regenmenge</target></trans-unit>
+			<trans-unit id="flexform.settings.showShowersAmount"><source>Precipitation: showers amount</source> <target>Niederschlag: Schauer</target></trans-unit>
+			<trans-unit id="flexform.settings.showSnowfallAmount"><source>Precipitation: snowfall amount</source> <target>Niederschlag: Schneefallmenge</target></trans-unit>
+			<trans-unit id="flexform.settings.showUvIndex"><source>Other: maximum UV index</source> <target>Weitere Werte: maximaler UV-Index</target></trans-unit>
+			<trans-unit id="flexform.settings.showSunshineDuration"><source>Sun: sunshine duration</source> <target>Sonne: Sonnenscheindauer</target></trans-unit>
+			<trans-unit id="flexform.settings.showSunrise"><source>Sun: sunrise</source> <target>Sonne: Sonnenaufgang</target></trans-unit>
+			<trans-unit id="flexform.settings.showSunset"><source>Sun: sunset</source> <target>Sonne: Sonnenuntergang</target></trans-unit>
+			<trans-unit id="error.apiNotFetched"><source>Weather forecast is currently unavailable. Please check the API settings and try again later.</source> <target>Die Wettervorhersage ist derzeit nicht verfügbar. Bitte prüfen Sie die API-Einstellungen oder versuchen Sie es später erneut.</target></trans-unit>
+			<trans-unit id="error.invalidConfiguration"><source>Please configure a valid API usage mode and latitude/longitude for the weather forecast.</source> <target>Bitte wählen Sie eine gültige API-Nutzungsart und geben Sie gültige Koordinaten für die Wettervorhersage an.</target></trans-unit>
+			<trans-unit id="error.missingApiKey"><source>The commercial Open-Meteo API key is missing. Configure plugin.tx_openweatherapi.settings.apiKey in TypoScript.</source> <target>Der API-Key für die kommerzielle Open-Meteo-API fehlt. Bitte konfigurieren Sie plugin.tx_openweatherapi.settings.apiKey im TypoScript.</target></trans-unit>
+			<trans-unit id="error.templateNotFound"><source>Custom HTML template not found or plugin's static TypoScript not included in site config.</source> <target>Das benutzerdefinierte HTML-Template wurde nicht gefunden oder das statische TypoScript wurde der Konfiguration nicht zugeordnet.</target></trans-unit>
+			<trans-unit id="attribution.adapted"><source>Values may be converted or rounded for display.</source> <target>Werte können für die Anzeige umgerechnet oder gerundet sein.</target></trans-unit>
+			<trans-unit id="weatherCode.0"><source>Clear sky</source><target>Klarer Himmel</target></trans-unit>
+			<trans-unit id="weatherCode.1"><source>Mainly clear</source><target>Überwiegend klar</target></trans-unit>
+			<trans-unit id="weatherCode.2"><source>Partly cloudy</source><target>Teilweise bewölkt</target></trans-unit>
+			<trans-unit id="weatherCode.3"><source>Overcast</source><target>Bedeckt</target></trans-unit>
+			<trans-unit id="weatherCode.45"><source>Fog</source><target>Nebel</target></trans-unit>
+			<trans-unit id="weatherCode.48"><source>Depositing rime fog</source><target>Gefrierender Nebel</target></trans-unit>
+			<trans-unit id="weatherCode.51"><source>Light drizzle</source><target>Leichter Nieselregen</target></trans-unit>
+			<trans-unit id="weatherCode.53"><source>Moderate drizzle</source><target>Mäßiger Nieselregen</target></trans-unit>
+			<trans-unit id="weatherCode.55"><source>Dense drizzle</source><target>Starker Nieselregen</target></trans-unit>
+			<trans-unit id="weatherCode.56"><source>Light freezing drizzle</source><target>Leichter gefrierender Nieselregen</target></trans-unit>
+			<trans-unit id="weatherCode.57"><source>Dense freezing drizzle</source><target>Starker gefrierender Nieselregen</target></trans-unit>
+			<trans-unit id="weatherCode.61"><source>Slight rain</source><target>Leichter Regen</target></trans-unit>
+			<trans-unit id="weatherCode.63"><source>Moderate rain</source><target>Mäßiger Regen</target></trans-unit>
+			<trans-unit id="weatherCode.65"><source>Heavy rain</source><target>Starker Regen</target></trans-unit>
+			<trans-unit id="weatherCode.66"><source>Light freezing rain</source><target>Leichter gefrierender Regen</target></trans-unit>
+			<trans-unit id="weatherCode.67"><source>Heavy freezing rain</source><target>Starker gefrierender Regen</target></trans-unit>
+			<trans-unit id="weatherCode.71"><source>Slight snowfall</source><target>Leichter Schneefall</target></trans-unit>
+			<trans-unit id="weatherCode.73"><source>Moderate snowfall</source><target>Mäßiger Schneefall</target></trans-unit>
+			<trans-unit id="weatherCode.75"><source>Heavy snowfall</source><target>Starker Schneefall</target></trans-unit>
+			<trans-unit id="weatherCode.77"><source>Snow grains</source><target>Schneegriesel</target></trans-unit>
+			<trans-unit id="weatherCode.80"><source>Slight rain showers</source><target>Leichte Regenschauer</target></trans-unit>
+			<trans-unit id="weatherCode.81"><source>Moderate rain showers</source><target>Mäßige Regenschauer</target></trans-unit>
+			<trans-unit id="weatherCode.82"><source>Violent rain showers</source><target>Heftige Regenschauer</target></trans-unit>
+			<trans-unit id="weatherCode.85"><source>Slight snow showers</source><target>Leichte Schneeschauer</target></trans-unit>
+			<trans-unit id="weatherCode.86"><source>Heavy snow showers</source><target>Starke Schneeschauer</target></trans-unit>
+			<trans-unit id="weatherCode.95"><source>Thunderstorm</source><target>Gewitter</target></trans-unit>
+			<trans-unit id="weatherCode.96"><source>Thunderstorm with slight hail</source><target>Gewitter mit leichtem Hagel</target></trans-unit>
+			<trans-unit id="weatherCode.97"><source>Heavy thunderstorm</source><target>Schweres Gewitter</target></trans-unit>
+			<trans-unit id="weatherCode.99"><source>Thunderstorm with heavy hail</source><target>Gewitter mit starkem Hagel</target></trans-unit>
+			<trans-unit id="unit.temperature"><source>°C</source> <target>°C</target></trans-unit>
+			<trans-unit id="label.interval"><source>to</source> <target>bis</target></trans-unit>
+			<trans-unit id="unit.windspeed"><source>km/h</source> <target>km/h</target></trans-unit>
+			<trans-unit id="unit.precipitation"><source>%</source> <target>%</target></trans-unit>
+			<trans-unit id="unit.precipitationAmount"><source>mm</source> <target>mm</target></trans-unit>
+			<trans-unit id="unit.snowfallAmount"><source>cm</source> <target>cm</target></trans-unit>
+			<trans-unit id="unit.percentage"><source>%</source> <target>%</target></trans-unit>
+			<trans-unit id="unit.minutes"><source>min</source> <target>Min.</target></trans-unit>
+			<trans-unit id="label.wind"><source>Wind</source> <target>Wind</target></trans-unit>
+			<trans-unit id="label.weatherCode"><source>WMO code</source> <target>WMO-Code</target></trans-unit>
+			<trans-unit id="label.winddirection"><source>from</source> <target>aus</target></trans-unit>
+			<trans-unit id="label.precipitationProbability"><source>Precipitation probability</source> <target>Niederschlagswahrscheinlichkeit</target></trans-unit>
+			<trans-unit id="label.noAttributesSelected"><source>No weather attributes selected.</source> <target>Keine Wetterattribute zur Anzeige ausgewählt.</target></trans-unit>
+			<trans-unit id="label.precipitationAmount"><source>Precipitation amount</source> <target>Niederschlagsmenge</target></trans-unit>
+			<trans-unit id="label.sunrise"><source>Sunrise</source> <target>Sonnenaufgang</target></trans-unit>
+			<trans-unit id="label.sunset"><source>Sunset</source> <target>Sonnenuntergang</target></trans-unit>
+			<trans-unit id="label.temperature"><source>Temperature</source> <target>Temperatur</target></trans-unit>
+			<trans-unit id="label.currentConditions"><source>Current conditions</source> <target>Aktuelles Wetter</target></trans-unit>
+			<trans-unit id="label.currentHumidity"><source>Current relative humidity</source> <target>Aktuelle relative Luftfeuchtigkeit</target></trans-unit>
+			<trans-unit id="label.hourlyTrends"><source>Hourly temperature and precipitation</source> <target>Stündlicher Temperatur- und Niederschlagsverlauf</target></trans-unit>
+			<trans-unit id="label.hourlyWind"><source>Hourly wind</source> <target>Stündlicher Wind</target></trans-unit>
+			<trans-unit id="label.eightDayForecast"><source>8-day forecast</source> <target>8-Tage-Vorhersage</target></trans-unit>
+			<trans-unit id="label.highTemperature"><source>High</source> <target>Höchsttemperatur</target></trans-unit>
+			<trans-unit id="label.lowTemperature"><source>Low</source> <target>Tiefsttemperatur</target></trans-unit>
+			<trans-unit id="label.averageTemperature"><source>Daily average</source> <target>Tagesmittel</target></trans-unit>
+			<trans-unit id="label.min"><source>Min</source> <target>Min</target></trans-unit>
+			<trans-unit id="label.max"><source>Max</source> <target>Max</target></trans-unit>
+			<trans-unit id="weekday.short.1"><source>Mon</source> <target>Mo</target></trans-unit>
+			<trans-unit id="weekday.short.2"><source>Tue</source> <target>Di</target></trans-unit>
+			<trans-unit id="weekday.short.3"><source>Wed</source> <target>Mi</target></trans-unit>
+			<trans-unit id="weekday.short.4"><source>Thu</source> <target>Do</target></trans-unit>
+			<trans-unit id="weekday.short.5"><source>Fri</source> <target>Fr</target></trans-unit>
+			<trans-unit id="weekday.short.6"><source>Sat</source> <target>Sa</target></trans-unit>
+			<trans-unit id="weekday.short.7"><source>Sun</source> <target>So</target></trans-unit>
+			<trans-unit id="weekday.long.1"><source>Monday</source> <target>Montag</target></trans-unit>
+			<trans-unit id="weekday.long.2"><source>Tuesday</source> <target>Dienstag</target></trans-unit>
+			<trans-unit id="weekday.long.3"><source>Wednesday</source> <target>Mittwoch</target></trans-unit>
+			<trans-unit id="weekday.long.4"><source>Thursday</source> <target>Donnerstag</target></trans-unit>
+			<trans-unit id="weekday.long.5"><source>Friday</source> <target>Freitag</target></trans-unit>
+			<trans-unit id="weekday.long.6"><source>Saturday</source> <target>Samstag</target></trans-unit>
+			<trans-unit id="weekday.long.7"><source>Sunday</source> <target>Sonntag</target></trans-unit>
+			<trans-unit id="label.apparentTemperature"><source>Feels like</source> <target>Gefühlt</target></trans-unit>
+			<trans-unit id="label.windSpeed"><source>Wind speed</source> <target>Windgeschwindigkeit</target></trans-unit>
+			<trans-unit id="label.windDirection"><source>Wind direction</source> <target>Windrichtung</target></trans-unit>
+			<trans-unit id="label.windGusts"><source>Wind gusts</source> <target>Windböen</target></trans-unit>
+			<trans-unit id="label.rainAmount"><source>Rain</source> <target>Regen</target></trans-unit>
+			<trans-unit id="label.showersAmount"><source>Showers</source> <target>Regenschauer</target></trans-unit>
+			<trans-unit id="label.snowfallAmount"><source>Snowfall</source> <target>Schneefall</target></trans-unit>
+			<trans-unit id="label.humidity"><source>Relative humidity (daily average)</source> <target>Relative Luftfeuchtigkeit (Tagesmittel)</target></trans-unit>
+			<trans-unit id="label.uvIndex"><source>UV index maximum</source> <target>Maximaler UV-Index</target></trans-unit>
+			<trans-unit id="label.sunshineDuration"><source>Sunshine duration</source> <target>Sonnenscheindauer</target></trans-unit>
+			<trans-unit id="label.current"><source>Today</source> <target>Heute</target></trans-unit>
+			<trans-unit id="label.tomorrow"><source>Tomorrow</source> <target>Morgen</target></trans-unit>
+			<trans-unit id="label.dayAfterTomorrow"><source>Day after tomorrow</source> <target>Übermorgen</target></trans-unit>
 		</body>
 	</file>
 </xliff>

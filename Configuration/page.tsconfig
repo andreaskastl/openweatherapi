@@ -7,8 +7,7 @@ mod.wizards {
                     title = LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:extension.name
                     description = LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:extension.description
                     tt_content_defValues {
-                        CType = list
-                        list_type = openweatherapi_weather
+                        CType = openweatherapi_weather
                     }
                 }
             }

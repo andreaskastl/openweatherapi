@@ -9,17 +9,17 @@
  */
 $EM_CONF[$_EXTKEY] = array(
     'title' => 'Openweather API',
-    'description' => 'Displays weather forecast for a selected location in frontend based on wetter.com openweather API.',
+    'description' => 'Displays a weather forecast from the Open-Meteo API.',
     'category' => 'plugin',
     'author' => 'Andreas Kastl',
     'author_email' => 'typo3@andreaskastl.de',
     'state' => 'stable',
     'clearCacheOnLoad' => true,
-    'version' => '5.0.0',
+    'version' => '6.0.0',
     'constraints' => [
         'depends' => [
-            'php' => '8.0.0-8.3.99',
-            'typo3' => '12.4.0-13.9.99'
+            'php' => '8.2.0-8.5.99',
+            'typo3' => '13.4.0-14.99.99',
         ],
         'conflicts' => [],
         'suggests' => [],

@@ -1,0 +1,52 @@
+<f:if condition="{settings.hasDetailAttributes}">
+<dl class="row row-cols-2 row-cols-xl-4 g-2 mb-0">
+  <f:if condition="{settings.showWeatherCode}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.weatherCode" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.wc}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showTemperature}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.temperature" /></dt><dd class="mb-0 fw-semibold text-nowrap"><f:format.htmlspecialchars>{date.temperature_min_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars> <f:translate key="label.interval" /> <f:format.htmlspecialchars>{date.temperature_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showApparentTemperature}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.apparentTemperature" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.apparent_temperature_min_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars> <f:translate key="label.interval" /> <f:format.htmlspecialchars>{date.apparent_temperature_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showWindSpeed}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.windSpeed" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.wind_speed_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showWindDirection}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.windDirection" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.wd_txt}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showWindGusts}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.windGusts" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.wind_gusts_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showPrecipitationProbability}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.precipitationProbability" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.pc}</f:format.htmlspecialchars><f:translate key="unit.percentage" /></dd></div>
+  </f:if>
+  <f:if condition="{settings.showPrecipitationAmount}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.precipitationAmount" /></dt><dd class="mb-0 fw-semibold text-nowrap"><f:format.htmlspecialchars>{date.ps}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showRainAmount}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.rainAmount" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.rs}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showShowersAmount}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.showersAmount" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.shs}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showSnowfallAmount}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.snowfallAmount" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.sn}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.snowfall_unit}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showHumidity}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.humidity" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.rh}</f:format.htmlspecialchars><f:translate key="unit.percentage" /></dd></div>
+  </f:if>
+  <f:if condition="{settings.showUvIndex}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.uvIndex" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.uv}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showSunshineDuration}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.sunshineDuration" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.sd}</f:format.htmlspecialchars> <f:translate key="unit.minutes" /></dd></div>
+  </f:if>
+  <f:if condition="{settings.showSunrise}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.sunrise" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.sr}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+  <f:if condition="{settings.showSunset}">
+    <div class="col"><dt class="small fw-normal text-body-secondary"><f:translate key="label.sunset" /></dt><dd class="mb-0 fw-semibold"><f:format.htmlspecialchars>{date.ss}</f:format.htmlspecialchars></dd></div>
+  </f:if>
+</dl>
+</f:if>

@@ -1,11 +1,11 @@
 {
   "name": "andreaskastl/openweatherapi",
   "type": "typo3-cms-extension",
-  "description": "Displays weather forecast for a selected location in frontend based on wetter.com openweather API",
+  "description": "Displays a weather forecast from the Open-Meteo API in TYPO3 frontend.",
   "license": "GPL-2.0-or-later",
   "require": {
-    "php": "^8",
-    "typo3/cms-core": "^12.4 || ^13.4"
+    "php": "^8.2 || ^8.3 || ^8.4 || ^8.5",
+    "typo3/cms-core": "^13.4 || ^14.3"
   },
   "authors": [
     {

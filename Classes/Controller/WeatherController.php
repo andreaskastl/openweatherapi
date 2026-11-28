@@ -16,83 +16,150 @@ declare(strict_types = 1);
 
 namespace AndreasKastl\Openweatherapi\Controller;
 
-use TYPO3\CMS\Core\Http\RequestFactory;
+use AndreasKastl\Openweatherapi\Service\WeatherApiException;
+use AndreasKastl\Openweatherapi\Service\WeatherApiService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Utility\LocalizationUtility;
 use Psr\Http\Message\ResponseInterface;
 
 /**
- * Weather Controller to fetch data from api.wetter.com and assign result to view
+ * Weather controller to fetch and display Open-Meteo forecasts.
  */
 class WeatherController extends ActionController
 {
-
     /**
      * Show action
      *
-     * @return string The rendered HTML string
+     * @return ResponseInterface The rendered HTML response
      */
     public function showAction(): ResponseInterface
     {
-                
-        // assign settings from flexform and typoscript to view
-        if (isset($this->settings)) {
+        $settings = $this->settings ?? [];
+        $settings += [
+            'apiKey' => '',
+            'template' => 'eightDay',
+            'iconStyle' => 'flat',
+            'temperatureUnit' => 'celsius',
+            'windSpeedUnit' => 'kmh',
+            'precipitationUnit' => 'mm',
+            'timezone' => 'auto',
+        ];
+        if ($settings['template'] === 'dynamicEightDay') {
+            $settings['template'] = 'eightDay';
+        }
+        $viewSettings = $settings;
+        $displaySettings = [
+            'showWeather',
+            'showWeatherCode',
+            'showTemperature',
+            'showWindSpeed',
+            'showWindDirection',
+            'showPrecipitationProbability',
+            'showPrecipitationAmount',
+            'showWindGusts',
+            'showApparentTemperature',
+            'showUvIndex',
+            'showSunshineDuration',
+            'showHumidity',
+            'showRainAmount',
+            'showShowersAmount',
+            'showSnowfallAmount',
+            'showSunrise',
+            'showSunset',
+        ];
+        $viewSettings['hasVisibleAttributes'] = false;
+        $viewSettings['hasDetailAttributes'] = false;
+        foreach ($displaySettings as $displaySetting) {
+            if (!empty($settings[$displaySetting])) {
+                $viewSettings['hasVisibleAttributes'] = true;
+                if ($displaySetting !== 'showWeather') {
+                    $viewSettings['hasDetailAttributes'] = true;
+                }
+            }
+        }
+        $viewSettings['showPrecipitationSummary'] = !empty($settings['showPrecipitationProbability'])
+            || !empty($settings['showPrecipitationAmount']);
+        $viewSettings['showHourlyChart'] = !empty($settings['showTemperature'])
+            || !empty($settings['showPrecipitationAmount']);
+        $viewSettings['showHourlyWind'] = !empty($settings['showWindSpeed'])
+            || !empty($settings['showWindDirection']);
+        $viewSettings['showHourlyVisualization'] = $viewSettings['showHourlyChart']
+            || $viewSettings['showHourlyWind'];
+        $showTemperature = !empty($settings['showTemperature']);
+        $showPrecipitation = !empty($settings['showPrecipitationAmount']);
+        $viewSettings['temperatureChartActive'] = $showTemperature;
+        $viewSettings['precipitationChartActive'] = !$showTemperature && $showPrecipitation;
+        $viewSettings['windChartActive'] = !$showTemperature
+            && !$showPrecipitation
+            && $viewSettings['showHourlyWind'];
+        unset($viewSettings['apiKey']);
+        $this->view->assign('settings', $viewSettings);
 
-            $this->view->assign('settings', $this->settings);
+        $apiMode = $settings['apiMode'] ?? 'free';
+        $latitude = filter_var($settings['latitude'] ?? null, FILTER_VALIDATE_FLOAT);
+        $longitude = filter_var($settings['longitude'] ?? null, FILTER_VALIDATE_FLOAT);
+        if (
+            !in_array($apiMode, ['free', 'commercial'], true)
+            || $latitude === false
+            || $longitude === false
+            || $latitude < -90
+            || $latitude > 90
+            || $longitude < -180
+            || $longitude > 180
+            || !in_array($settings['template'], ['threeDay', 'eightDay'], true)
+            || !in_array($settings['iconStyle'], ['fill', 'flat', 'line', 'monochrome'], true)
+            || !in_array($settings['temperatureUnit'], ['celsius', 'fahrenheit'], true)
+            || !in_array($settings['windSpeedUnit'], ['kmh', 'ms', 'mph', 'kn'], true)
+            || !in_array($settings['precipitationUnit'], ['mm', 'inch'], true)
+            || !is_string($settings['timezone'])
+            || !WeatherApiService::isValidTimezone($settings['timezone'])
+        ) {
+            $this->addFlashMessage(
+                LocalizationUtility::translate('error.invalidConfiguration', 'openweatherapi')
+            );
+            return $this->htmlResponse();
+        }
 
-            // prepare url
-            $url = $this->settings['apiUrl'] . '/city/';
-            $url .=	$this->settings['cityCode'] . '/project/';
-            $url .= $this->settings['projectName'] . '/cs/';
-            $url .= md5($this->settings['projectName'] . $this->settings['apiKey'] . $this->settings['cityCode']);
-    
-
-            // validate url
-            if (!GeneralUtility::isValidUrl($url)) {
-
-                // invalid url
+        $apiKey = '';
+        if ($apiMode === 'commercial') {
+            $apiKey = is_string($settings['apiKey']) ? trim($settings['apiKey']) : '';
+            if ($apiKey === '') {
                 $this->addFlashMessage(
-                    LocalizationUtility::translate('error.url', 'openweatherapi') . ' ' . $url
+                    LocalizationUtility::translate('error.missingApiKey', 'openweatherapi')
                 );
                 return $this->htmlResponse();
             }
-
-            // get data from openweather API service
-            $response = GeneralUtility::makeInstance(RequestFactory::class)->request($url);
-
-            if ($response->getStatusCode() === 200) {
-
-                // extract xml data from response
-                $xmlObject = simplexml_load_string($response->getBody()->getContents());
-
-                if (!$xmlObject->forecast) {
-
-                    // invalid xml object
-                    $this->addFlashMessage(
-                        LocalizationUtility::translate('error.xmlDataMissing', 'openweatherapi')
-                    );
-                    
-                } else {
-
-                    // valid object - convert to array before rendering the view
-                    $this->view->assign('api', (array) $xmlObject);
-                }
-                
-            } else {
-
-                // broken request / remote file not found
-                $this->addFlashMessage(
-                    LocalizationUtility::translate('error.xmlNotFetched', 'openweatherapi')
-                );            
-            }
-        } else {
-
-            // settings or template not defined
-            $this->addFlashMessage(
-                LocalizationUtility::translate('error.templateNotFound', 'openweatherapi')
-            );  
         }
+
+        try {
+            $forecastData = GeneralUtility::makeInstance(WeatherApiService::class)->getForecast(
+                (float)$latitude,
+                (float)$longitude,
+                $apiMode,
+                $apiKey,
+                (string)$settings['temperatureUnit'],
+                (string)$settings['windSpeedUnit'],
+                (string)$settings['precipitationUnit'],
+                $settings['timezone'],
+                $settings['template'] === 'eightDay'
+            );
+            $this->view->assign('api', [
+                'forecast' => [
+                    'date' => $forecastData['days'],
+                    'short' => array_slice($forecastData['days'], 0, 3),
+                    'current' => $forecastData['current'],
+                    'widgetId' => $settings['template'] === 'eightDay'
+                        ? 'openweather-' . bin2hex(random_bytes(6))
+                        : '',
+                ],
+            ]);
+        } catch (WeatherApiException) {
+            $this->addFlashMessage(
+                LocalizationUtility::translate('error.apiNotFetched', 'openweatherapi')
+            );
+        }
+
         return $this->htmlResponse();
     }
 }

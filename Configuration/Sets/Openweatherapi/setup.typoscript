@@ -1,0 +1,36 @@
+plugin.tx_openweatherapi {
+    view {
+        templateRootPaths.0 = {$plugin.tx_openweatherapi.view.templateRootPath}
+        partialRootPaths.0 = {$plugin.tx_openweatherapi.view.partialRootPath}
+        layoutRootPaths.0 = {$plugin.tx_openweatherapi.view.layoutRootPath}
+    }
+    settings {
+        iconPath = EXT:openweatherapi/Resources/Public/Icons/
+        strftime = l, d.m.Y
+        apiMode = free
+        apiKey =
+        template = eightDay
+        iconStyle = flat
+        temperatureUnit = celsius
+        windSpeedUnit = kmh
+        precipitationUnit = mm
+        timezone = auto
+        showWeather = 1
+        showWeatherCode = 0
+        showTemperature = 1
+        showWindSpeed = 1
+        showWindDirection = 1
+        showPrecipitationProbability = 1
+        showPrecipitationAmount = 1
+        showWindGusts = 0
+        showApparentTemperature = 0
+        showUvIndex = 0
+        showSunshineDuration = 0
+        showHumidity = 1
+        showRainAmount = 0
+        showShowersAmount = 0
+        showSnowfallAmount = 0
+        showSunrise = 0
+        showSunset = 0
+    }
+}

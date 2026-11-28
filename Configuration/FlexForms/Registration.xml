@@ -1,42 +1,310 @@
 <T3DataStructure>
 	<sheets>
-		<sDEF>
+		<sGeneral>
 			<ROOT>
-				<sheetTitle>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.title</sheetTitle>
+				<sheetTitle>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.tab.general</sheetTitle>
 				<type>array</type>
 				<el>
-					<settings.projectName>
-						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.projectName</label>
+					<settings.apiMode>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.apiMode</label>
 						<config>
-							<type>input</type>
-							<size>32</size>
-							<max>32</max>
-							<eval>trim,alpha,lower</eval>
-							<required>true</required>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.apiMode.free</label>
+									<value>free</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.apiMode.commercial</label>
+									<value>commercial</value>
+								</numIndex>
+							</items>
 						</config>
-					</settings.projectName>
-					<settings.apiKey>
-						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.apiKey</label>
+					</settings.apiMode>
+					<settings.latitude>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.latitude</label>
 						<config>
 							<type>input</type>
-							<size>32</size>
-							<max>32</max>
-							<eval>trim,alphanum,lower</eval>
+							<size>20</size>
+							<eval>trim</eval>
 							<required>true</required>
 						</config>						
-					</settings.apiKey>
-					<settings.cityCode>
-						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xml:flexform.settings.cityCode</label>
+					</settings.latitude>
+					<settings.longitude>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.longitude</label>
 						<config>
 							<type>input</type>
-							<size>12</size>
-							<max>12</max>
-							<eval>trim,alphanum</eval>
+							<size>20</size>
+							<eval>trim</eval>
 							<required>true</required>
 						</config>						
-					</settings.cityCode>						
+					</settings.longitude>
+					<settings.template>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.template</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.template.threeDay</label>
+									<value>threeDay</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.template.eightDay</label>
+									<value>eightDay</value>
+								</numIndex>
+							</items>
+							<default>eightDay</default>
+						</config>
+					</settings.template>
 				</el>
 			</ROOT>
-		</sDEF>
+		</sGeneral>
+		<sAttributes>
+			<ROOT>
+				<sheetTitle>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.tab.attributes</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.showWeather>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWeather</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWeather.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showWeather>
+					<settings.showWeatherCode>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWeatherCode</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showWeatherCode>
+					<settings.showTemperature>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showTemperature</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showTemperature.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showTemperature>
+					<settings.showApparentTemperature>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showApparentTemperature</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showApparentTemperature>
+					<settings.showHumidity>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showHumidity</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showHumidity.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showHumidity>
+					<settings.showWindSpeed>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWindSpeed</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWindSpeed.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showWindSpeed>
+					<settings.showWindDirection>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWindDirection</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWindDirection.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showWindDirection>
+					<settings.showWindGusts>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showWindGusts</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showWindGusts>
+					<settings.showPrecipitationProbability>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showPrecipitationProbability</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showPrecipitationProbability.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showPrecipitationProbability>
+					<settings.showPrecipitationAmount>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showPrecipitationAmount</label>
+						<description>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showPrecipitationAmount.description</description>
+						<config><type>check</type><default>1</default></config>
+					</settings.showPrecipitationAmount>
+					<settings.showRainAmount>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showRainAmount</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showRainAmount>
+					<settings.showShowersAmount>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showShowersAmount</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showShowersAmount>
+					<settings.showSnowfallAmount>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showSnowfallAmount</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showSnowfallAmount>
+					<settings.showUvIndex>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showUvIndex</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showUvIndex>
+					<settings.showSunshineDuration>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showSunshineDuration</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showSunshineDuration>
+					<settings.showSunrise>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showSunrise</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showSunrise>
+					<settings.showSunset>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.showSunset</label>
+						<config><type>check</type><default>0</default></config>
+					</settings.showSunset>
+				</el>
+			</ROOT>
+		</sAttributes>
+		<sAdditional>
+			<ROOT>
+				<sheetTitle>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.tab.additional</sheetTitle>
+				<type>array</type>
+				<el>
+					<settings.iconStyle>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.iconStyle</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.iconStyle.fill</label>
+									<value>fill</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.iconStyle.flat</label>
+									<value>flat</value>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.iconStyle.line</label>
+									<value>line</value>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.iconStyle.monochrome</label>
+									<value>monochrome</value>
+								</numIndex>
+							</items>
+							<default>flat</default>
+						</config>
+					</settings.iconStyle>
+					<settings.temperatureUnit>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.temperatureUnit</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.temperatureUnit.celsius</label>
+									<value>celsius</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.temperatureUnit.fahrenheit</label>
+									<value>fahrenheit</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.temperatureUnit>
+					<settings.windSpeedUnit>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.windSpeedUnit</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.windSpeedUnit.kmh</label>
+									<value>kmh</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.windSpeedUnit.ms</label>
+									<value>ms</value>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.windSpeedUnit.mph</label>
+									<value>mph</value>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.windSpeedUnit.kn</label>
+									<value>kn</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.windSpeedUnit>
+					<settings.precipitationUnit>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.precipitationUnit</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.precipitationUnit.mm</label>
+									<value>mm</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.precipitationUnit.inch</label>
+									<value>inch</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.precipitationUnit>
+					<settings.timezone>
+						<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.timezone</label>
+						<config>
+							<type>select</type>
+							<renderType>selectSingle</renderType>
+							<items type="array">
+								<numIndex index="0" type="array">
+									<label>LLL:EXT:openweatherapi/Resources/Private/Language/locallang.xlf:flexform.settings.timezone.auto</label>
+									<value>auto</value>
+								</numIndex>
+								<numIndex index="1" type="array">
+									<label>GMT</label>
+									<value>GMT</value>
+								</numIndex>
+								<numIndex index="2" type="array">
+									<label>Europe/Berlin</label>
+									<value>Europe/Berlin</value>
+								</numIndex>
+								<numIndex index="3" type="array">
+									<label>Europe/Vienna</label>
+									<value>Europe/Vienna</value>
+								</numIndex>
+								<numIndex index="4" type="array">
+									<label>Europe/Zurich</label>
+									<value>Europe/Zurich</value>
+								</numIndex>
+								<numIndex index="5" type="array">
+									<label>Europe/London</label>
+									<value>Europe/London</value>
+								</numIndex>
+								<numIndex index="6" type="array">
+									<label>Europe/Paris</label>
+									<value>Europe/Paris</value>
+								</numIndex>
+								<numIndex index="7" type="array">
+									<label>America/New_York</label>
+									<value>America/New_York</value>
+								</numIndex>
+								<numIndex index="8" type="array">
+									<label>America/Chicago</label>
+									<value>America/Chicago</value>
+								</numIndex>
+								<numIndex index="9" type="array">
+									<label>America/Denver</label>
+									<value>America/Denver</value>
+								</numIndex>
+								<numIndex index="10" type="array">
+									<label>America/Los_Angeles</label>
+									<value>America/Los_Angeles</value>
+								</numIndex>
+								<numIndex index="11" type="array">
+									<label>Asia/Tokyo</label>
+									<value>Asia/Tokyo</value>
+								</numIndex>
+								<numIndex index="12" type="array">
+									<label>Asia/Shanghai</label>
+									<value>Asia/Shanghai</value>
+								</numIndex>
+								<numIndex index="13" type="array">
+									<label>Asia/Kolkata</label>
+									<value>Asia/Kolkata</value>
+								</numIndex>
+								<numIndex index="14" type="array">
+									<label>Australia/Sydney</label>
+									<value>Australia/Sydney</value>
+								</numIndex>
+							</items>
+						</config>
+					</settings.timezone>
+				</el>
+			</ROOT>
+		</sAdditional>
 	</sheets>
 </T3DataStructure>

@@ -1,0 +1,392 @@
+<div id="{widgetId}" class="openweather-eight-day">
+  <nav aria-label="{f:translate(key: 'label.eightDayForecast')}">
+    <ul class="nav nav-tabs flex-nowrap overflow-x-auto mb-0" role="tablist">
+      <f:for each="{forecast}" as="date" iteration="iterator">
+        <li class="nav-item flex-fill" role="presentation" style="min-width: 5.5rem">
+          <button
+            id="{widgetId}-day-tab-{iterator.index}"
+            class="nav-link w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-1 p-2{f:if(condition: iterator.isFirst, then: ' active')}"
+            data-bs-toggle="tab"
+            data-bs-target="#{widgetId}-day-panel-{iterator.index}"
+            type="button"
+            role="tab"
+            aria-controls="{widgetId}-day-panel-{iterator.index}"
+            aria-selected="{f:if(condition: iterator.isFirst, then: 'true', else: 'false')}"
+          >
+            <span class="small fw-semibold"><f:format.htmlspecialchars>{date.weekday}</f:format.htmlspecialchars></span>
+            <f:if condition="{settings.showWeather}">
+              <f:image src="EXT:openweatherapi/Resources/Public/Icons/meteocons/{settings.iconStyle}/{date.w}.svg" alt="" width="40" height="40" />
+            </f:if>
+            <f:if condition="{settings.showTemperature}">
+              <span class="small fw-semibold text-nowrap"><f:format.htmlspecialchars>{date.temperature_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+              <span class="small text-body-secondary text-nowrap"><f:format.htmlspecialchars>{date.temperature_min_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+            </f:if>
+          </button>
+        </li>
+      </f:for>
+    </ul>
+  </nav>
+
+  <div class="tab-content mb-2">
+    <f:for each="{forecast}" as="date" iteration="iterator">
+      <section
+        id="{widgetId}-day-panel-{iterator.index}"
+        class="tab-pane fade{f:if(condition: iterator.isFirst, then: ' show active')}"
+        role="tabpanel"
+        aria-labelledby="{widgetId}-day-tab-{iterator.index}"
+        tabindex="0"
+      >
+        <div class="border border-top-0 rounded-bottom p-3">
+        <header class="pb-2 mb-3">
+          <h2>
+            <f:format.htmlspecialchars>{date.weekday_long}</f:format.htmlspecialchars>,
+            <f:format.date format="d.m.Y">{date.d}</f:format.date>
+          </h2>
+        </header>
+
+        <f:if condition="{settings.hasVisibleAttributes}">
+          <f:then>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-lg-5 g-3 mb-3">
+          <f:if condition="{settings.showWeather}">
+            <div class="col">
+              <div class="h-100 text-center">
+                <f:image src="EXT:openweatherapi/Resources/Public/Icons/meteocons/{settings.iconStyle}/{date.w}.svg" alt="" width="52" height="52" />
+                <div class="small fw-semibold mt-1"><f:format.htmlspecialchars>{date.w_txt}</f:format.htmlspecialchars></div>
+              </div>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showTemperature}">
+            <div class="col">
+              <div class="h-100 text-center">
+                <div class="small text-body-secondary"><f:translate key="label.averageTemperature" /></div>
+                <div class="fs-3 fw-semibold text-nowrap">
+                  <f:format.htmlspecialchars>{date.temperature_average}</f:format.htmlspecialchars>
+                  <span class="fs-6 fw-normal"><f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+                </div>
+                <div class="small text-nowrap">
+                  <f:translate key="label.min" /> <span class="fw-semibold"><f:format.htmlspecialchars>{date.temperature_min_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+                  <span class="mx-1">·</span>
+                  <f:translate key="label.max" /> <span class="fw-semibold"><f:format.htmlspecialchars>{date.temperature_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+                </div>
+              </div>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showPrecipitationSummary}">
+            <div class="col">
+              <div class="h-100 text-center">
+                <f:if condition="{settings.showPrecipitationProbability}">
+                  <div class="small text-body-secondary"><f:translate key="label.precipitationProbability" /></div>
+                  <div class="fs-4 fw-semibold"><f:format.htmlspecialchars>{date.pc}</f:format.htmlspecialchars><f:translate key="unit.percentage" /></div>
+                </f:if>
+                <f:if condition="{settings.showPrecipitationAmount}">
+                  <div class="small text-body-secondary"><f:translate key="label.precipitationAmount" /></div>
+                  <div class="small fw-semibold">
+                    <f:format.htmlspecialchars>{date.ps}</f:format.htmlspecialchars>
+                    <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars>
+                  </div>
+                </f:if>
+              </div>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showHumidity}">
+            <div class="col">
+              <div class="h-100 text-center">
+                <div class="small text-body-secondary"><f:translate key="label.humidity" /></div>
+                <div class="fs-4 fw-semibold"><f:format.htmlspecialchars>{date.rh}</f:format.htmlspecialchars><f:translate key="unit.percentage" /></div>
+              </div>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showHourlyWind}">
+            <div class="col">
+              <div class="h-100 text-center">
+                <f:if condition="{settings.showWindSpeed}">
+                  <div class="small text-body-secondary"><f:translate key="label.windSpeed" /></div>
+                  <div class="fs-4 fw-semibold text-nowrap">
+                    <f:format.htmlspecialchars>{date.wind_speed_max_rounded}</f:format.htmlspecialchars>
+                    <span class="fs-6 fw-normal"><f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars></span>
+                  </div>
+                </f:if>
+                <f:if condition="{settings.showWindDirection}">
+                  <div class="mt-1">
+                    <div class="small text-body-secondary"><f:translate key="label.windDirection" /></div>
+                    <f:if condition="{date.wd} != '-'">
+                      <span class="d-inline-block fw-semibold" style="transform: rotate({date.wd}deg)" title="{f:translate(key: 'label.windDirection')}" aria-label="{f:translate(key: 'label.windDirection')}">↑</span>
+                    </f:if>
+                  </div>
+                </f:if>
+              </div>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showApparentTemperature}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.apparentTemperature" /></dt>
+                <dd class="small fw-semibold text-nowrap">
+                  <f:if condition="{iterator.isFirst}">
+                    <f:then><f:format.htmlspecialchars>{current.apparent_temperature_rounded}</f:format.htmlspecialchars></f:then>
+                    <f:else><f:format.htmlspecialchars>{date.apparent_temperature_min_rounded}</f:format.htmlspecialchars> <f:translate key="label.interval" /> <f:format.htmlspecialchars>{date.apparent_temperature_max_rounded}</f:format.htmlspecialchars></f:else>
+                  </f:if>
+                  <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars>
+                </dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showWindGusts}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.windGusts" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.wind_gusts_max_rounded}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showRainAmount}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.rainAmount" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.rs}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showShowersAmount}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.showersAmount" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.shs}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showSnowfallAmount}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.snowfallAmount" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.sn}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.snowfall_unit}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showWeatherCode}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.weatherCode" /></dt>
+                <dd class="small fw-semibold">
+                  <f:if condition="{iterator.isFirst}">
+                    <f:then><f:format.htmlspecialchars>{current.weather_code}</f:format.htmlspecialchars></f:then>
+                    <f:else><f:format.htmlspecialchars>{date.wc}</f:format.htmlspecialchars></f:else>
+                  </f:if>
+                </dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showUvIndex}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.uvIndex" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.uv}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showSunshineDuration}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.sunshineDuration" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.sd}</f:format.htmlspecialchars> <f:translate key="unit.minutes" /></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showSunrise}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.sunrise" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.sr}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+          <f:if condition="{settings.showSunset}">
+            <div class="col">
+              <dl class="h-100 mb-0 text-center">
+                <dt class="small fw-normal text-body-secondary"><f:translate key="label.sunset" /></dt>
+                <dd class="small fw-semibold"><f:format.htmlspecialchars>{date.ss}</f:format.htmlspecialchars></dd>
+              </dl>
+            </div>
+          </f:if>
+        </div>
+
+        <f:if condition="{settings.showHourlyVisualization}">
+          <ul class="nav nav-tabs mb-2" role="tablist">
+            <f:if condition="{settings.showTemperature}">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link small py-1 px-2{f:if(condition: settings.temperatureChartActive, then: ' active')}" id="{widgetId}-chart-tab-{iterator.index}-temperature" data-bs-toggle="tab" data-bs-target="#{widgetId}-chart-panel-{iterator.index}-temperature" type="button" role="tab" aria-controls="{widgetId}-chart-panel-{iterator.index}-temperature" aria-selected="{f:if(condition: settings.temperatureChartActive, then: 'true', else: 'false')}">
+                  <f:translate key="label.temperature" />
+                </button>
+              </li>
+            </f:if>
+            <f:if condition="{settings.showPrecipitationAmount}">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link small py-1 px-2{f:if(condition: settings.precipitationChartActive, then: ' active')}" id="{widgetId}-chart-tab-{iterator.index}-precipitation" data-bs-toggle="tab" data-bs-target="#{widgetId}-chart-panel-{iterator.index}-precipitation" type="button" role="tab" aria-controls="{widgetId}-chart-panel-{iterator.index}-precipitation" aria-selected="{f:if(condition: settings.precipitationChartActive, then: 'true', else: 'false')}">
+                  <f:translate key="label.precipitationAmount" />
+                </button>
+              </li>
+            </f:if>
+            <f:if condition="{settings.showHourlyWind}">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link small py-1 px-2{f:if(condition: settings.windChartActive, then: ' active')}" id="{widgetId}-chart-tab-{iterator.index}-wind" data-bs-toggle="tab" data-bs-target="#{widgetId}-chart-panel-{iterator.index}-wind" type="button" role="tab" aria-controls="{widgetId}-chart-panel-{iterator.index}-wind" aria-selected="{f:if(condition: settings.windChartActive, then: 'true', else: 'false')}">
+                  <f:translate key="label.wind" />
+                </button>
+              </li>
+            </f:if>
+          </ul>
+
+          <div class="tab-content mb-3">
+              <f:if condition="{settings.showTemperature}">
+                <div class="tab-pane fade{f:if(condition: settings.temperatureChartActive, then: ' show active')}" id="{widgetId}-chart-panel-{iterator.index}-temperature" role="tabpanel" aria-labelledby="{widgetId}-chart-tab-{iterator.index}-temperature">
+                  <div class="position-relative">
+                    <svg class="w-100 d-block" height="90" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-labelledby="{widgetId}-chart-title-{iterator.index}-temperature">
+                      <title id="{widgetId}-chart-title-{iterator.index}-temperature"><f:translate key="label.temperature" /> (<f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars>)</title>
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_time_label}">
+                          <line x1="{hour.x}" y1="6" x2="{hour.x}" y2="62" stroke="currentColor" stroke-opacity=".08" />
+                        </f:if>
+                      </f:for>
+                      <line x1="0" y1="62" x2="240" y2="62" stroke="currentColor" stroke-opacity=".2" />
+                      <polygon points="0,62 {date.temperature_curve} 240,62" fill="#f6d365" fill-opacity=".14" />
+                      <polyline points="{date.temperature_curve}" fill="none" stroke="#f6d365" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_temperature_label}">
+                          <circle cx="{hour.x}" cy="{hour.temperature_y}" r="2" fill="#f6d365" />
+                        </f:if>
+                      </f:for>
+                    </svg>
+                    <div class="position-absolute top-0 start-0 w-100 h-100">
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_temperature_label}">
+                          <span class="position-absolute small text-nowrap text-body bg-body rounded px-1" style="left: {hour.x_percent}%; top: {hour.temperature_label_top}%; transform: translate({hour.x_label_offset}%, -100%)" aria-label="{hour.time}: {hour.temperature} {date.temperature_unit}"><f:format.htmlspecialchars>{hour.temperature}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.temperature_unit}</f:format.htmlspecialchars></span>
+                        </f:if>
+                      </f:for>
+                    </div>
+                  </div>
+                  <div class="position-relative mt-1 small text-body-secondary" style="height: 1.25rem" aria-hidden="true">
+                    <f:for each="{date.hourly_wind}" as="hour">
+                      <f:if condition="{hour.show_time_label}">
+                        <span class="position-absolute" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%)"><f:format.htmlspecialchars>{hour.time}</f:format.htmlspecialchars></span>
+                      </f:if>
+                    </f:for>
+                  </div>
+                  <f:if condition="{settings.showWeather}">
+                    <div class="position-relative mt-1" style="height: 1.5rem">
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_weather_icon}">
+                          <span class="position-absolute d-inline-block" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%)" role="img" title="{hour.weather_description}" aria-label="{hour.time}: {hour.weather_description}">
+                            <f:image src="EXT:openweatherapi/Resources/Public/Icons/meteocons/{settings.iconStyle}/{hour.weather_icon}.svg" alt="" width="24" height="24" />
+                          </span>
+                        </f:if>
+                      </f:for>
+                    </div>
+                  </f:if>
+                </div>
+              </f:if>
+              <f:if condition="{settings.showPrecipitationAmount}">
+                <div class="tab-pane fade{f:if(condition: settings.precipitationChartActive, then: ' show active')}" id="{widgetId}-chart-panel-{iterator.index}-precipitation" role="tabpanel" aria-labelledby="{widgetId}-chart-tab-{iterator.index}-precipitation">
+                  <div class="position-relative">
+                    <svg class="w-100 d-block" height="90" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-labelledby="{widgetId}-chart-title-{iterator.index}-precipitation">
+                      <title id="{widgetId}-chart-title-{iterator.index}-precipitation"><f:translate key="label.precipitationAmount" /> (<f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars>)</title>
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_time_label}">
+                          <line x1="{hour.x}" y1="6" x2="{hour.x}" y2="62" stroke="currentColor" stroke-opacity=".08" />
+                        </f:if>
+                      </f:for>
+                      <line x1="0" y1="62" x2="240" y2="62" stroke="currentColor" stroke-opacity=".2" />
+                      <polygon points="0,62 {date.precipitation_curve} 240,62" fill="#64b5f6" fill-opacity=".14" />
+                      <polyline points="{date.precipitation_curve}" fill="none" stroke="#64b5f6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_precipitation_label}">
+                          <circle cx="{hour.x}" cy="{hour.precipitation_y}" r="2" fill="#64b5f6" />
+                        </f:if>
+                      </f:for>
+                    </svg>
+                    <div class="position-absolute top-0 start-0 w-100 h-100">
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_precipitation_label}">
+                          <span class="position-absolute small text-nowrap text-body bg-body rounded px-1" style="left: {hour.x_percent}%; top: {hour.precipitation_label_top}%; transform: translate({hour.x_label_offset}%, -100%)" aria-label="{hour.time}: {hour.precipitation} {date.precipitation_unit}"><f:format.htmlspecialchars>{hour.precipitation}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.precipitation_unit}</f:format.htmlspecialchars></span>
+                        </f:if>
+                      </f:for>
+                    </div>
+                  </div>
+                  <div class="position-relative mt-1 small text-body-secondary" style="height: 1.25rem" aria-hidden="true">
+                    <f:for each="{date.hourly_wind}" as="hour">
+                      <f:if condition="{hour.show_time_label}">
+                        <span class="position-absolute" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%)"><f:format.htmlspecialchars>{hour.time}</f:format.htmlspecialchars></span>
+                      </f:if>
+                    </f:for>
+                  </div>
+                  <f:if condition="{settings.showPrecipitationProbability}">
+                    <div class="position-relative mt-1 small text-body-secondary" style="height: 1.25rem" role="group" aria-label="{f:translate(key: 'label.precipitationProbability')}">
+                      <f:for each="{date.hourly_wind}" as="hour">
+                        <f:if condition="{hour.show_precipitation_probability_label}">
+                          <span class="position-absolute text-nowrap" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%)" title="{f:translate(key: 'label.precipitationProbability')}, {hour.time}: {hour.precipitation_probability}{f:translate(key: 'unit.percentage')}" aria-label="{f:translate(key: 'label.precipitationProbability')}, {hour.time}: {hour.precipitation_probability}{f:translate(key: 'unit.percentage')}"><f:format.htmlspecialchars>{hour.precipitation_probability}</f:format.htmlspecialchars><f:translate key="unit.percentage" /></span>
+                        </f:if>
+                      </f:for>
+                    </div>
+                  </f:if>
+                </div>
+              </f:if>
+              <f:if condition="{settings.showHourlyWind}">
+                <div class="tab-pane fade{f:if(condition: settings.windChartActive, then: ' show active')}" id="{widgetId}-chart-panel-{iterator.index}-wind" role="tabpanel" aria-labelledby="{widgetId}-chart-tab-{iterator.index}-wind">
+                      <f:if condition="{settings.showWindSpeed}">
+                        <div class="position-relative">
+                          <svg class="w-100 d-block" height="90" viewBox="0 0 240 64" preserveAspectRatio="none" role="img" aria-labelledby="{widgetId}-chart-title-{iterator.index}-wind">
+                            <title id="{widgetId}-chart-title-{iterator.index}-wind"><f:translate key="label.wind" /> (<f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars>)</title>
+                            <f:for each="{date.hourly_wind}" as="hour">
+                              <f:if condition="{hour.show_time_label}">
+                                <line x1="{hour.x}" y1="6" x2="{hour.x}" y2="62" stroke="currentColor" stroke-opacity=".08" />
+                              </f:if>
+                            </f:for>
+                            <line x1="0" y1="62" x2="240" y2="62" stroke="currentColor" stroke-opacity=".2" />
+                            <polyline points="{date.wind_curve}" fill="none" stroke="#6c757d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <f:for each="{date.hourly_wind}" as="hour">
+                              <f:if condition="{hour.show_speed_label}">
+                                <circle cx="{hour.x}" cy="{hour.speed_y}" r="2" fill="#6c757d" />
+                              </f:if>
+                            </f:for>
+                          </svg>
+                          <div class="position-absolute top-0 start-0 w-100 h-100">
+                            <f:for each="{date.hourly_wind}" as="hour">
+                              <f:if condition="{hour.show_speed_label}">
+                                <span class="position-absolute small text-nowrap text-body bg-body rounded px-1" style="left: {hour.x_percent}%; top: {hour.speed_label_top}%; transform: translate({hour.x_label_offset}%, -100%)" aria-label="{hour.time}: {hour.speed} {date.wind_speed_unit}"><f:format.htmlspecialchars>{hour.speed}</f:format.htmlspecialchars> <f:format.htmlspecialchars>{date.wind_speed_unit}</f:format.htmlspecialchars></span>
+                              </f:if>
+                            </f:for>
+                          </div>
+                        </div>
+                      </f:if>
+                      <div class="position-relative mt-1 small text-body-secondary" style="height: 1.25rem" aria-hidden="true">
+                        <f:for each="{date.hourly_wind}" as="hour">
+                          <f:if condition="{hour.show_time_label}">
+                            <span class="position-absolute" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%)"><f:format.htmlspecialchars>{hour.time}</f:format.htmlspecialchars></span>
+                          </f:if>
+                        </f:for>
+                      </div>
+                      <f:if condition="{settings.showWindDirection}">
+                        <div class="position-relative mt-1" style="height: 1.25rem">
+                          <f:for each="{date.hourly_wind}" as="hour">
+                            <f:if condition="{hour.show_time_label}">
+                              <f:if condition="{hour.direction} != '-'">
+                                <span class="position-absolute top-0 d-inline-block" style="left: {hour.x_percent}%; transform: translateX({hour.x_label_offset}%) rotate({hour.direction}deg)" title="{f:translate(key: 'label.windDirection')}" aria-label="{hour.time}: {f:translate(key: 'label.windDirection')}">↑</span>
+                              </f:if>
+                            </f:if>
+                          </f:for>
+                        </div>
+                      </f:if>
+              </div>
+              </f:if>
+            </div>
+        </f:if>
+
+          </f:then>
+          <f:else>
+            <p class="text-body-secondary"><f:translate key="label.noAttributesSelected" /></p>
+          </f:else>
+        </f:if>
+        </div>
+      </section>
+    </f:for>
+  </div>
+
+</div>

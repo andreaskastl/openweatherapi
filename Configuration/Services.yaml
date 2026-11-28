@@ -6,3 +6,6 @@ services:
 
   AndreasKastl\Openweatherapi\:
     resource: '../Classes/*'
+
+  AndreasKastl\Openweatherapi\Service\WeatherApiService:
+    public: true
