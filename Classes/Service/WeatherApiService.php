@@ -299,6 +299,7 @@ final class WeatherApiService
                 'wind_speed_max_rounded' => $this->formatRoundedValue($daily['wind_speed_10m_max'][$index] ?? null),
                 'wind_speed_unit' => $this->getUnit($dailyUnits, 'wind_speed_10m_max'),
                 'wd_txt' => $this->formatDirection($daily['wind_direction_10m_dominant'][$index] ?? null),
+                'wd_compass' => $this->formatCompassDirection($daily['wind_direction_10m_dominant'][$index] ?? null),
                 'wd' => $this->formatValue($daily['wind_direction_10m_dominant'][$index] ?? null),
                 'wg' => $this->formatValue($daily['wind_gusts_10m_max'][$index] ?? null),
                 'wind_gusts_max_rounded' => $this->formatRoundedValue($daily['wind_gusts_10m_max'][$index] ?? null),
@@ -510,6 +511,19 @@ final class WeatherApiService
         return is_numeric($value) ? (string)round((float)$value) . '°' : '-';
     }
 
+    private function formatCompassDirection(mixed $value): string
+    {
+        if (!is_numeric($value)) {
+            return '-';
+        }
+
+        $directions = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+        $index = (int)floor(((float)$value + 22.5) / 45) % count($directions);
+        $direction = $directions[$index];
+
+        return LocalizationUtility::translate('windDirection.' . $direction, 'openweatherapi') ?: $direction;
+    }
+
     private function formatTime(mixed $value): string
     {
         return is_string($value) && preg_match('/T(\d{2}:\d{2})/', $value, $matches) === 1
@@ -595,7 +609,9 @@ final class WeatherApiService
      *         speed: int|string,
      *         speed_y: int|null,
      *         speed_label_top: float|null,
-     *         direction: int|float|string
+     *         direction: int|float|string,
+     *         direction_compass: string,
+     *         direction_degrees: string
      *     }>>
      * }
      */
@@ -707,7 +723,7 @@ final class WeatherApiService
                     ? null
                     : ($temperatureRange === 0.0
                         ? 34
-                        : (int)round(58 - (($value['temperature'] - $minimumTemperature) / $temperatureRange * 48)));
+                        : (int)round(58 - (($value['temperature'] - $minimumTemperature) / $temperatureRange * 40)));
                 if ($temperatureY !== null) {
                     $temperaturePoints[] = $x . ',' . $temperatureY;
                 }
@@ -715,7 +731,7 @@ final class WeatherApiService
                     ? null
                     : ($maximumPrecipitation === 0.0
                         ? 58
-                        : (int)round(58 - ($value['precipitation'] / $maximumPrecipitation * 48)));
+                        : (int)round(58 - ($value['precipitation'] / $maximumPrecipitation * 40)));
                 if ($precipitationY !== null) {
                     $precipitationPoints[] = $x . ',' . $precipitationY;
                 }
@@ -723,7 +739,7 @@ final class WeatherApiService
                     ? null
                     : ($maximumWindSpeed === 0.0
                         ? 58
-                        : (int)round(58 - ($value['windSpeed'] / $maximumWindSpeed * 48)));
+                        : (int)round(58 - ($value['windSpeed'] / $maximumWindSpeed * 40)));
                 if ($windSpeedY !== null) {
                     $windPoints[] = $x . ',' . $windSpeedY;
                 }
@@ -751,6 +767,8 @@ final class WeatherApiService
                     'speed_y' => $windSpeedY,
                     'speed_label_top' => $windSpeedY === null ? null : (float)round($windSpeedY / 64 * 100, 2),
                     'direction' => $this->formatValue($value['windDirection']),
+                    'direction_compass' => $this->formatCompassDirection($value['windDirection']),
+                    'direction_degrees' => $this->formatDirection($value['windDirection']),
                 ];
             }
             $temperatureCurves[$date] = implode(' ', $temperaturePoints);

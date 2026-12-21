@@ -1,0 +1,76 @@
+.openweather-day-tabs .nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+.openweather-day-tabs .nav-item {
+  min-width: 0;
+}
+
+.openweather-day-tabs .nav-link {
+  white-space: normal;
+}
+
+.openweather-eight-day .nav-tabs .nav-link.active {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -1px;
+  border-bottom-color: var(--bs-body-bg);
+}
+
+.openweather-chart-tabs .nav-link {
+  white-space: normal;
+}
+
+.openweather-eight-day .openweather-chart-value {
+  font-size: 0.75rem;
+  line-height: 1.1;
+  text-shadow: 0 0 3px var(--bs-body-bg);
+}
+
+.openweather-chart-weather-icons {
+  height: 2rem;
+}
+
+.openweather-chart-probabilities {
+  height: 1.5rem;
+}
+
+.openweather-chart-probability {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.openweather-chart-directions {
+  height: 1.75rem;
+}
+
+.openweather-chart-direction-arrow {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.openweather-chart-direction-label {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+@media (max-width: 575.98px) {
+  .openweather-day-tabs .nav-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 375.98px) {
+  .openweather-chart-directions {
+    height: 1.5rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .openweather-chart-direction:nth-of-type(even),
+  .openweather-chart-probability:nth-of-type(even) {
+    opacity: 0;
+  }
+}

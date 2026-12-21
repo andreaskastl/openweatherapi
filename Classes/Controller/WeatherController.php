@@ -84,6 +84,10 @@ class WeatherController extends ActionController
             || !empty($settings['showPrecipitationAmount']);
         $viewSettings['showHourlyWind'] = !empty($settings['showWindSpeed'])
             || !empty($settings['showWindDirection']);
+        $viewSettings['hasSummaryAttributes'] = !empty($settings['showTemperature'])
+            || $viewSettings['showPrecipitationSummary']
+            || !empty($settings['showHumidity'])
+            || $viewSettings['showHourlyWind'];
         $viewSettings['showHourlyVisualization'] = $viewSettings['showHourlyChart']
             || $viewSettings['showHourlyWind'];
         $showTemperature = !empty($settings['showTemperature']);
